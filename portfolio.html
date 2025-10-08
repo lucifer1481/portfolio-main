@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanjay S - AI & Data Science Portfolio</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom CSS and Tailwind Config -->
+    <style>
+        /* Custom CSS variables for theme colors */
+        :root {
+            --bg-dark: #0a192f;
+            --bg-light-dark: #112240;
+            --text-light: #ccd6f6;
+            --text-slate: #8892b0;
+            --accent: #64ffda;
+            --accent-dark: rgba(100, 255, 218, 0.1);
+        }
+
+        /* Applying custom font */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-slate);
+        }
+
+        /* Headings font */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        /* Code/Mono font */
+        .font-mono {
+            font-family: 'Space Mono', monospace;
+        }
+
+        /* Accent color for links and buttons */
+        .accent-text { color: var(--accent); }
+        .accent-bg { background-color: var(--accent); }
+        .accent-border { border-color: var(--accent); }
+
+        /* Custom button style */
+        .btn {
+            @apply font-mono text-sm border rounded-md px-6 py-3 transition-all duration-300;
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+        .btn:hover {
+            background-color: var(--accent-dark);
+        }
+
+        /* Section heading style */
+        .section-heading {
+            @apply flex items-center text-2xl md:text-3xl font-bold w-full mb-10;
+        }
+        .section-heading::after {
+            content: '';
+            display: block;
+            position: relative;
+            top: 2px;
+            width: 150px; /* Shortened line */
+            height: 1px;
+            margin-left: 20px;
+            background-color: var(--bg-light-dark);
+        }
+
+        /* Custom properties for project cards */
+        .project-card {
+            background-color: var(--bg-light-dark);
+            box-shadow: 0 10px 30px -15px rgba(2,12,27,0.7);
+            transition: transform 0.3s ease-in-out;
+        }
+        .project-card:hover {
+            transform: translateY(-8px);
+        }
+
+        /* Timeline styling */
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--bg-light-dark);
+            border: 3px solid var(--accent);
+        }
+        
+        /* Animation for scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Mobile menu */
+        #menu {
+            transition: transform 0.3s ease-in-out;
+        }
+
+        /* Modal styling */
+        #amadeus-modal .modal-content {
+            transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+        }
+    </style>
+    <script>
+        // Tailwind dark mode config
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        mono: ['Space Mono', 'monospace'],
+                    },
+                    colors: {
+                        'dark-bg': '#0a192f',
+                        'light-dark-bg': '#112240',
+                        'light-text': '#ccd6f6',
+                        'slate-text': '#8892b0',
+                        'accent': '#64ffda',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="leading-relaxed">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-dark-bg/80 backdrop-blur-md shadow-md">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="text-2xl font-bold accent-text">S.S</a>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#about" class="hover:accent-text transition-colors">About</a>
+                <a href="#experience" class="hover:accent-text transition-colors">Experience</a>
+                <a href="#projects" class="hover:accent-text transition-colors">Projects</a>
+                <a href="#contact" class="hover:accent-text transition-colors">Contact</a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button id="menu-btn" class="block md:hidden focus:outline-none">
+                <svg class="w-6 h-6 accent-text" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="menu" class="md:hidden absolute top-full left-0 w-full bg-light-dark-bg transform -translate-x-full">
+             <a href="#about" class="block text-center py-4 px-6 hover:bg-dark-bg transition-colors">About</a>
+             <a href="#experience" class="block text-center py-4 px-6 hover:bg-dark-bg transition-colors">Experience</a>
+             <a href="#projects" class="block text-center py-4 px-6 hover:bg-dark-bg transition-colors">Projects</a>
+             <a href="#contact" class="block text-center py-4 px-6 hover:bg-dark-bg transition-colors">Contact</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 md:px-16 lg:px-24">
+
+        <!-- Hero Section -->
+        <section id="home" class="min-h-screen flex flex-col justify-center reveal">
+            <p class="accent-text font-mono text-lg mb-4">Hi, my name is</p>
+            <h1 class="text-4xl sm:text-6xl md:text-7xl font-bold text-light-text">Sanjay S.</h1>
+            <p class="max-w-2xl mt-6">
+                I'm a third-year AI & Data Science student with a passion for building practical machine learning models. I'm eager to leverage my experience to contribute to innovative AI projects.
+            </p>
+            <div class="mt-8">
+                <a href="#projects" class="btn">Check out my projects!</a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-24 reveal">
+            <h2 class="section-heading">About Me</h2>
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-10">
+                <div class="md:col-span-3">
+                    <p class="mb-4">
+                        Hello! I'm Sanjay, a detail-oriented and motivated third-year B.Tech student at Kumaraguru College of Technology, specializing in Artificial Intelligence & Data Science. My journey into technology is driven by a fascination with solving real-world problems through intelligent systems.
+                    </p>
+                    <p class="mb-4">
+                        I have hands-on experience in Python and core machine learning frameworks like PyTorch and TensorFlow. Through academic projects and internships at places like Netix.AI and FORGE, I've had the opportunity to work on the entire data science pipeline—from messy raw data to deploying predictive models.
+                    </p>
+                    <p class="mb-4">
+                        Here are a few technologies I've been working with recently:
+                    </p>
+                    <ul class="grid grid-cols-2 gap-2 font-mono text-sm">
+                        <li class="flex items-center"><span class="accent-text mr-2">▹</span>Python</li>
+                        <li class="flex items-center"><span class="accent-text mr-2">▹</span>PyTorch & TensorFlow</li>
+                        <li class="flex items-center"><span class="accent-text mr-2">▹</span>Scikit-learn & XGBoost</li>
+                        <li class="flex items-center"><span class="accent-text mr-2">▹</span>Computer Vision (OpenCV)</li>
+                        <li class="flex items-center"><span class="accent-text mr-2">▹</span>Natural Language Processing</li>
+                        <li class="flex items-center"><span class="accent-text mr-2">▹</span>HTML, CSS & JavaScript</li>
+                    </ul>
+                </div>
+                <div class="md:col-span-2 flex justify-center items-start">
+                    <div class="w-64 h-64 rounded-lg bg-light-dark-bg p-1 relative group">
+                         <img src="https://placehold.co/400x400/112240/64ffda?text=Sanjay+S" alt="Sanjay S" class="rounded-lg w-full h-full object-cover grayscale transition-all duration-300 group-hover:grayscale-0">
+                         <div class="absolute inset-0 border-2 border-accent rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 -translate-x-2 -translate-y-2 group-hover:-translate-x-4 group-hover:-translate-y-4"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="py-24 reveal">
+            <h2 class="section-heading">Where I've Worked</h2>
+            <div class="relative pl-8 border-l-2 border-light-dark-bg">
+                <!-- FORGE -->
+                <div class="mb-12 timeline-item">
+                    <h3 class="text-xl font-bold text-light-text">Intern @ FORGE (Accelerator)</h3>
+                    <p class="font-mono text-sm accent-text mb-2">July 2025 – Present</p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>Participating in an industry-focused internship as part of my academic semester to develop advanced technical and entrepreneurial skills.</li>
+                    </ul>
+                </div>
+                <!-- Netix.AI -->
+                <div class="timeline-item">
+                    <h3 class="text-xl font-bold text-light-text">Internship Trainee @ Netix.AI</h3>
+                    <p class="font-mono text-sm accent-text mb-2">May 2025 – June 2025</p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>Successfully completed a one-month internship focused on real-world AI applications.</li>
+                        <li>Gained hands-on experience by contributing to the 'Virtual Fit' project, from conceptualization to implementation.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-24 reveal">
+            <h2 class="section-heading">Some Things I've Built</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Project 1: CU-BEMS -->
+                <div class="project-card rounded-lg p-6 flex flex-col">
+                    <h4 class="text-xl font-bold mb-2">Smart Building Energy Analysis</h4>
+                    <p class="text-sm flex-grow">An end-to-end data science project to predict energy consumption in a smart building using the CRISP-DM methodology and AutoML.</p>
+                    <div class="font-mono text-xs accent-text mt-4 mb-4 space-x-4">
+                        <span>Python</span><span>XGBoost</span><span>AutoML</span><span>CRISP-DM</span>
+                    </div>
+                    <a href="https://github.com/lucifer1481/portfolio/tree/main/CRISP-analysis-main" target="_blank" rel="noopener noreferrer" class="self-start btn mt-auto">View Code</a>
+                </div>
+
+                <!-- Project 2: Twitter Sentiment Analysis -->
+                <div class="project-card rounded-lg p-6 flex flex-col">
+                    <h4 class="text-xl font-bold mb-2">Twitter Sentiment Analysis</h4>
+                    <p class="text-sm flex-grow">Developed ML and DL models (SVM, LSTM, BERT) to classify the sentiment of tweets, from raw text processing to performance evaluation.</p>
+                    <div class="font-mono text-xs accent-text mt-4 mb-4 space-x-4">
+                       <span>NLP</span><span>PyTorch</span><span>BERT</span><span>Scikit-learn</span>
+                    </div>
+                    <a href="https://github.com/lucifer1481/portfolio/tree/main/Twitter%20Sentimenal%20analysis" target="_blank" rel="noopener noreferrer" class="self-start btn mt-auto">View Code</a>
+                </div>
+
+                <!-- Project 3: Virtual Fit -->
+                <div class="project-card rounded-lg p-6 flex flex-col">
+                    <h4 class="text-xl font-bold mb-2">Virtual Fit (Fashion AI)</h4>
+                    <p class="text-sm flex-grow">An AI-powered virtual try-on system that uses pose estimation and image segmentation to realistically overlay clothing onto a user's image.</p>
+                    <div class="font-mono text-xs accent-text mt-4 mb-4 space-x-4">
+                        <span>Computer Vision</span><span>OpenCV</span><span>Pose Estimation</span>
+                    </div>
+                    <a href="https://github.com/lucifer1481/protosem_vritual_fit_hub" target="_blank" rel="noopener noreferrer" class="self-start btn mt-auto">View Code</a>
+                </div>
+
+                <!-- Project 4: Jobify -->
+                <div class="project-card rounded-lg p-6 flex flex-col">
+                    <h4 class="text-xl font-bold mb-2">Jobify - Job Search Platform</h4>
+                    <p class="text-sm flex-grow">A front-end web application with dynamic filters for jobs and internships, designed with future AI-powered features in mind.</p>
+                    <div class="font-mono text-xs accent-text mt-4 mb-4 space-x-4">
+                        <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                    </div>
+                    <a href="https://github.com/lucifer1481/portfolio/blob/main/jobify.html" target="_blank" rel="noopener noreferrer" class="self-start btn mt-auto">View Code</a>
+                </div>
+
+                 <!-- Project 5: Amadeus -->
+                <div class="project-card rounded-lg p-6 flex flex-col">
+                    <h4 class="text-xl font-bold mb-2">Project Amadeus (AI Twin)</h4>
+                    <p class="text-sm flex-grow">A conceptual framework for creating a personal AI that mirrors one's personality, memories, and thought patterns using LLMs and LoRA.</p>
+                    <div class="font-mono text-xs accent-text mt-4 mb-4 space-x-4">
+                        <span>Conceptual</span><span>LLMs</span><span>LoRA</span><span>AI Architecture</span>
+                    </div>
+                    <button id="amadeus-modal-btn" class="self-start btn mt-auto">View Details</button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-24 text-center reveal">
+            <h3 class="font-mono accent-text">What's Next?</h3>
+            <h2 class="text-4xl md:text-5xl font-bold text-light-text mt-4">Get In Touch</h2>
+            <p class="max-w-xl mx-auto mt-4">
+                I'm currently seeking new opportunities and my inbox is always open. Whether you have a question or just want to say hi, I'll do my best to get back to you!
+            </p>
+            <div class="mt-10">
+                <a href="mailto:ssk1481sk@gmail.com" class="btn text-lg">Say Hello</a>
+            </div>
+            <div class="mt-8">
+                <p class="font-mono text-slate-text">Or copy my email:</p>
+                <div id="copy-container" class="mt-2 inline-flex items-center justify-center p-2 rounded-md bg-light-dark-bg cursor-pointer group relative">
+                    <span id="email-text" class="font-mono accent-text">ssk1481sk@gmail.com</span>
+                    <button id="copy-btn" class="ml-4 text-slate-text hover:text-light-text transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                        </svg>
+                    </button>
+                    <span id="copy-feedback" class="absolute -top-8 bg-accent text-dark-bg text-xs font-bold py-1 px-2 rounded-md opacity-0 transition-opacity duration-300">Copied!</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Amadeus Project Modal -->
+    <div id="amadeus-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-dark-bg/90 backdrop-blur-sm p-4 hidden">
+        <div class="modal-content bg-light-dark-bg rounded-lg shadow-xl p-8 max-w-2xl w-full relative reveal">
+            <button id="modal-close-btn" class="absolute top-4 right-4 text-slate-text hover:text-light-text text-3xl font-bold">&times;</button>
+            <h3 class="text-2xl font-bold text-light-text mb-4">Project Amadeus (Personal AI Twin)</h3>
+            <div class="font-mono text-xs accent-text mb-4 space-x-4">
+                <span>Conceptual</span><span>LLMs</span><span>LoRA</span><span>AI Architecture</span>
+            </div>
+            <p class="mb-4">Inspired by Steins;Gate 0's "Amadeus," this project is the architectural design for a personal AI that mirrors one's own personality, memories, and thought patterns.</p>
+            <p class="mb-4">The core concept involves fine-tuning a lightweight, local Large Language Model (LLM) with a curated personal dataset, including chat histories and memory files, using Low-Rank Adaptation (LoRA) to efficiently capture a unique personality.</p>
+            <p class="mb-4">It also features a structured memory-update system, allowing the AI to learn and grow with new information. The future vision includes a wearable device that could record thought signals in real-time to keep the AI twin perfectly synchronized.</p>
+            <p class="mt-6">This is a highly conceptual project I am passionate about. If you're interested in the architecture, the ethical considerations, or the technical roadmap, please feel free to reach out!</p>
+            <div class="mt-8">
+                <a href="#contact" id="modal-contact-btn" class="btn">Contact Me</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-8 text-center">
+        <div class="flex justify-center space-x-6 mb-4">
+            <a href="https://github.com/lucifer1481" target="_blank" rel="noopener noreferrer" class="hover:accent-text transition-colors">
+                 <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+            </a>
+            <a href="https://in.linkedin.com/in/sanjay-s-13a52028a" target="_blank" rel="noopener noreferrer" class="hover:accent-text transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+            </a>
+        </div>
+        <p class="font-mono text-xs text-slate-text">Designed & Built by Sanjay S</p>
+    </footer>
+
+    <!-- JavaScript for interactivity -->
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const menu = document.getElementById('menu');
+        menuBtn.addEventListener('click', () => {
+            menu.classList.toggle('-translate-x-full');
+        });
+
+        // Close mobile menu when a link is clicked
+        const menuLinks = menu.getElementsByTagName('a');
+        for(let link of menuLinks) {
+            link.addEventListener('click', () => {
+                menu.classList.add('-translate-x-full');
+            });
+        }
+        
+        // Scroll-reveal animation
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        revealElements.forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Email copy functionality
+        const copyContainer = document.getElementById('copy-container');
+        const emailText = document.getElementById('email-text').innerText;
+        const copyFeedback = document.getElementById('copy-feedback');
+
+        copyContainer.addEventListener('click', () => {
+            const textarea = document.createElement('textarea');
+            textarea.value = emailText;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                copyFeedback.classList.remove('opacity-0');
+                setTimeout(() => {
+                    copyFeedback.classList.add('opacity-0');
+                }, 2000);
+            } catch (err) {
+                console.error('Failed to copy text: ', err);
+            }
+            document.body.removeChild(textarea);
+        });
+
+        // Modal functionality for Amadeus Project
+        const amadeusModal = document.getElementById('amadeus-modal');
+        const amadeusModalBtn = document.getElementById('amadeus-modal-btn');
+        const modalCloseBtn = document.getElementById('modal-close-btn');
+        const modalContactBtn = document.getElementById('modal-contact-btn');
+        const modalContent = amadeusModal.querySelector('.modal-content');
+
+        function openModal() {
+            amadeusModal.classList.remove('hidden');
+            setTimeout(() => modalContent.classList.add('visible'), 50); // Delay for animation
+        }
+
+        function closeModal() {
+            modalContent.classList.remove('visible');
+             setTimeout(() => amadeusModal.classList.add('hidden'), 300); // Wait for transition
+        }
+
+        amadeusModalBtn.addEventListener('click', openModal);
+        modalCloseBtn.addEventListener('click', closeModal);
+        modalContactBtn.addEventListener('click', (e) => {
+            e.preventDefault(); // Prevent instant jump
+            closeModal();
+            // Smooth scroll to contact after modal closes
+            setTimeout(() => {
+                document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' });
+            }, 300);
+        });
+
+        // Close modal on outside click
+        amadeusModal.addEventListener('click', (e) => {
+            if (e.target === amadeusModal) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
+
